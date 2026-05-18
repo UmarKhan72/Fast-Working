@@ -1,0 +1,445 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* background: #f5f5f5; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.section-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 640px;
+    border-radius: 24px;
+    border-bottom-right-radius: 0px;
+    overflow: hidden;
+}
+
+/* ── LEFT PANEL ── */
+.left-panel {
+    position: relative;
+    width: 42%;
+    background: linear-gradient(135deg,
+            #e8d5f5 0%,
+            #d4e8ff 30%,
+            #fde8c8 60%,
+            #e8f5d5 80%,
+            #f5e8d4 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.left-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(200, 170, 255, 0.5) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(255, 200, 130, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 40%, rgba(170, 220, 255, 0.35) 0%, transparent 50%);
+}
+
+.get-started-text {
+    position: absolute;
+    top: 40px;
+    left: 50px;
+    z-index: 2;
+}
+
+.get-started-text .get {
+    font-size: 55px;
+    font-weight: 900 !important;
+    color: rgba(255, 255, 255, 0.35);
+    line-height: 1;
+    display: block;
+}
+
+.get-started-text .started {
+    font-size: 55px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.1;
+    display: block;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Raast badge */
+.badge-raast {
+    position: absolute;
+    top: 20%;
+    right: 30px;
+    z-index: 3;
+    background: #ffffff1c;
+    border-radius: 57px;
+    padding: 8px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.041);
+}
+
+/* Phone image */
+.phone-img-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* Payment card badges */
+.card-mastercard {
+    position: absolute;
+    left: 50px;
+    top: 20%;
+    z-index: 4;
+    background: #ffffff1c;
+    border-radius: 57px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.041);
+    display: flex;
+    align-items: center;
+}
+
+.card-visa {
+    position: absolute;
+    left: 20px;
+    bottom: 25%;
+    z-index: 4;
+    background: #ffffff1c;
+    border-radius: 57px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.041);
+}
+
+.card-unionpay {
+    position: absolute;
+    right: 14px;
+    bottom: 20%;
+    z-index: 4;
+    background: #ffffff1c;
+    border-radius: 57px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.041);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* ── RIGHT PANEL ── */
+.right-panel {
+    width: 58%;
+    background: radial-gradient(ellipse at 50% 120%, rgba(200, 170, 255, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 100% 100%, rgba(255, 200, 130, 0.5) 0%, transparent 50%),
+        #ffffff;
+    padding: 44px 48px 36px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 0.1px;
+}
+
+label .required {
+    color: #1a1a1a;
+    margin-left: 2px;
+}
+
+.hint {
+    font-size: 11.5px;
+    color: #d0021b;
+    margin-top: -2px;
+    font-weight: 400;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    border: 1.5px solid #d4d4d4;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.18s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #4CAF8A;
+    box-shadow: 0 0 0 3px rgba(76, 175, 138, 0.10);
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 72px;
+    line-height: 1.5;
+}
+
+/* reCAPTCHA */
+.recaptcha-row {
+    margin-top: 4px;
+}
+
+.recaptcha-box {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #d4d4d4;
+    border-radius: 4px;
+    padding: 10px 14px;
+    gap: 12px;
+    width: 260px;
+    background: #f9f9f9;
+    justify-content: space-between;
+}
+
+.recaptcha-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recaptcha-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.recaptcha-label {
+    font-size: 13px;
+    color: #333;
+}
+
+.recaptcha-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+
+.recaptcha-logo svg {
+    width: 28px;
+    height: 28px;
+}
+
+.recaptcha-logo .rc-text {
+    font-size: 7px;
+    color: #666;
+    letter-spacing: 0.2px;
+}
+
+/* Submit */
+.btn-submit {
+    margin-top: 4px;
+    background: #4CAF8A;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    width: fit-content;
+    transition: background 0.18s, transform 0.12s;
+    letter-spacing: 0.2px;
+}
+
+.btn-submit:hover {
+    background: #3d9b79;
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.form-bottom {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+ .rc-sub   { font-size: 6.5px; color: #888; }
+
+/* ── RESPONSIVE ── */
+
+/* Tablet (≤900px) */
+@media (max-width: 900px) {
+    .section-wrapper {
+        flex-direction: column;
+        min-height: unset;
+        border-radius: 20px;
+    }
+
+    .left-panel {
+        width: 100%;
+        min-height: 280px;
+        padding-bottom: 0;
+    }
+
+    .get-started-text .get,
+    .get-started-text .started {
+        font-size: 40px;
+    }
+
+    .phone-img-wrap img {
+        max-width: 240px;
+    }
+
+    .right-panel {
+        width: 100%;
+        padding: 32px 32px 28px 32px;
+    }
+}
+
+/* Mobile (≤600px) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .section-wrapper {
+        border-radius: 16px;
+    }
+
+    .left-panel {
+        min-height: 220px;
+    }
+
+    .get-started-text {
+        top: 24px;
+        left: 20px;
+    }
+
+    .get-started-text .get,
+    .get-started-text .started {
+        font-size: 32px;
+    }
+
+    .badge-raast {
+        top: 24px;
+        right: 16px;
+        padding: 6px 10px;
+    }
+
+    .phone-img-wrap img {
+        max-width: 170px;
+    }
+
+    .card-mastercard {
+        left: 6px;
+        padding: 7px 10px;
+    }
+
+    .card-visa {
+        left: 6px;
+        padding: 6px 12px;
+    }
+
+    .card-visa span {
+        font-size: 13px;
+    }
+
+    .card-unionpay {
+        right: 6px;
+    }
+
+    .right-panel {
+        padding: 24px 20px 24px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1;
+    }
+
+    .recaptcha-box {
+        width: 100%;
+    }
+
+    .btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Very small (≤380px) */
+@media (max-width: 380px) {
+
+    .get-started-text .get,
+    .get-started-text .started {
+        font-size: 26px;
+    }
+
+    .left-panel {
+        min-height: 190px;
+    }
+
+    .phone-img-wrap img {
+        max-width: 140px;
+    }
+}
